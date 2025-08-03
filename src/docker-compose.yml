@@ -1,0 +1,36 @@
+
+services:
+  backend:
+    build: ./api
+    container_name: todo-backend
+    ports:
+      - "8080:8080"
+    env_file:
+      - ./api/.env
+    depends_on:
+      - db
+
+  frontend:
+    build: ./client
+    container_name: todo-frontend
+    ports:
+      - "3000:80"
+    env_file:
+      - ./client/.env
+    depends_on:
+      - backend
+
+  db:
+    image: mariadb:10.6
+    container_name: todo-db
+    restart: always
+    environment:
+      MARIADB_ROOT_PASSWORD: rootpass
+      MARIADB_DATABASE: todo
+      MARIADB_USER: todo_user
+      MARIADB_PASSWORD: todopass
+    volumes:
+      - mariadb_data:/var/lib/mysql
+
+volumes:
+  mariadb_data:
