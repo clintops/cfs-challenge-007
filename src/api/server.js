@@ -1,10 +1,12 @@
 const express = require('express');
+const cors = require('cors'); // 👈 ADD THIS LINE
 const bodyParser = require("body-parser");
 const db = require("./db.js");
 
 const app = express();
 const port = 8080;
 
+app.use(cors()); // 👈 ADD THIS LINE — allow all origins by default
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: false }));
 
